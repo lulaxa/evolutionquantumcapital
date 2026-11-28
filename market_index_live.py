@@ -30,7 +30,7 @@ RESAMPLE   = {"W": "W-FRI", "M": "ME", "3M": "QE", "6M": "6ME", "12M": "YE"}
 SERIES_CAP = {"W": 1600, "M": 600, "3M": 240, "6M": 120, "12M": 60}
 
 # Níveis de regime (iguais ao Pine)
-LVL_MANIA, LVL_EUF, LVL_HBULL, LVL_EBULL, LVL_RECUP = 85, 70, 60, 50, 30
+LVL_MANIA, LVL_EUF, LVL_HBULL, LVL_REC, LVL_NEG = 85, 70, 60, 50, 30
 
 
 # ─── MOTOR (port exacto do Pine score4 / fibScoreInv) ─────────────────────────
@@ -104,10 +104,10 @@ def regime_of(v):
         return "EUPHORIA"
     if v >= LVL_HBULL:
         return "HEALTHY BULL"
-    if v >= LVL_EBULL:
-        return "EARLY BULL"
-    if v >= LVL_RECUP:
+    if v >= LVL_REC:
         return "RECOVERY"
+    if v >= LVL_NEG:
+        return "NEGATIVE"
     return "BOTTOM / FEAR"
 
 
@@ -220,7 +220,7 @@ def main():
     result = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "levels": {"mania": LVL_MANIA, "euphoria": LVL_EUF, "healthy_bull": LVL_HBULL,
-                   "early_bull": LVL_EBULL, "recovery": LVL_RECUP},
+                   "recovery": LVL_REC, "negative": LVL_NEG},
         "indices": {key: build_index(idx, prices, r_mania, r_extreme)
                     for key, idx in cfg["indices"].items()},
         "series": build_series(cfg, hist, r_mania, r_extreme),
