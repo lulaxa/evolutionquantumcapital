@@ -220,7 +220,6 @@ MOBILE_MENU_HTML = """<div class="mobile-menu" id="mobile-menu">
   <button class="mobile-menu-close" id="menu-close" aria-label="Close menu">&#10005;</button>
   <a href="/index.html">Home</a>
   <a href="/system.html">System</a>
-  <a href="/portfolio.html">Portfolio</a>
   <a href="/insights/" class="nav-active">Insights</a>
   <a href="/community.html">Community</a>
   <a href="/tools.html">Tools</a>
@@ -234,7 +233,6 @@ NAV_HTML = MOBILE_MENU_HTML + """
   <ul class="nav-links">
     <li><a href="/index.html">Home</a></li>
     <li><a href="/system.html">System</a></li>
-    <li><a href="/portfolio.html">Portfolio</a></li>
     <li><a href="/insights/" class="nav-active">Insights</a></li>
     <li><a href="/community.html">Community</a></li>
     <li><a href="/tools.html">Tools</a></li>
