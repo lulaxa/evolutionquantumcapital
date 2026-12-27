@@ -230,7 +230,7 @@ MOBILE_MENU_HTML = """<div class="mobile-menu" id="mobile-menu">
 
 NAV_HTML = MOBILE_MENU_HTML + """
 <nav>
-  <div class="nav-brand"><a href="/index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img class="nav-logo-img" src="/assets/eqc-logo.png" alt="EQC logo"><span class="nav-logo-text">Evolution Quantum Capital</span></a></div>
+  <div class="nav-brand"><a href="/index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img class="nav-logo-img" src="/assets/eqc-logo.png" alt="EQC logo"><span class="nav-logo-text">Evolution<br>Quantum Capital</span></a></div>
   <ul class="nav-links">
     <li><a href="/index.html">Home</a></li>
     <li><a href="/system.html">System</a></li>
