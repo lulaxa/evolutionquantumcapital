@@ -25,7 +25,7 @@ BASE = Path(__file__).resolve().parent
 INSIGHTS = BASE / "insights"
 REGISTRY = INSIGHTS / "_articles.json"
 SITE = "https://eqc.investments"
-CORE_PAGES = ["", "system.html", "portfolio.html", "community.html", "tools.html", "faq.html", "privacy.html", "terms.html"]
+CORE_PAGES = ["", "system.html", "community.html", "tools.html", "faq.html", "privacy.html", "terms.html"]
 
 MONTHS = {m: i for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
