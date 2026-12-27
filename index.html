@@ -562,6 +562,17 @@ tbody td:first-child { color: var(--white); font-weight: 400; letter-spacing: 0.
   color: var(--gold); font-family: 'DM Mono', monospace;
 }
 
+/* ===== NA APP ===== */
+#in-app { background: var(--bg2); }
+.inapp-inner { max-width: 1080px; margin: 0 auto; }
+.inapp-intro { font-size: 16px; line-height: 1.8; color: var(--muted); max-width: 620px; margin-top: 24px; }
+.inapp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 56px; background: var(--border); border: 1px solid var(--border); }
+.inapp-item { background: var(--bg2); padding: 32px 28px; }
+.inapp-item h3 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 22px; color: var(--goldl); margin-bottom: 10px; }
+.inapp-item p { font-size: 14px; line-height: 1.7; color: var(--muted); }
+@media (max-width: 900px) { .inapp-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .inapp-grid { grid-template-columns: 1fr; margin-top: 36px; } .inapp-item { padding: 24px 22px; } }
+
 /* ===== CUSTODY ===== */
 #custody {
   background: var(--bg);
@@ -1116,9 +1127,8 @@ footer {
   <button class="mobile-menu-close" id="menu-close" aria-label="Fechar menu">✕</button>
   <a href="/" data-i18n="nav_home">Home</a>
   <a href="/system.html" data-i18n="nav_system">System</a>
-  <a href="/insights/" data-i18n="nav_insights">Insights</a>
   <a href="/community.html" data-i18n="nav_community">Community</a>
-  <a href="/tools.html" data-i18n="nav_tools">Tools</a> <a href="/faq.html">FAQ</a>
+  <a href="/faq.html">FAQ</a>
   <a href="/#contact" class="nav-cta" data-i18n="nav_contact_link">Contact</a>
 </div>
 
@@ -1136,9 +1146,7 @@ footer {
       <ul class="nav-links">
         <li><a href="/" class="nav-active" data-i18n="nav_home">Home</a></li>
         <li><a href="/system.html" data-i18n="nav_system">System</a></li>
-        <li><a href="/insights/" data-i18n="nav_insights">Insights</a></li>
         <li><a href="/community.html" data-i18n="nav_community">Community</a></li>
-        <li><a href="/tools.html" data-i18n="nav_tools">Tools</a></li>
         <li><a href="/faq.html" data-i18n="nav_faq">FAQ</a></li>
         <li><a href="/#contact" class="nav-cta" data-i18n="nav_contact_link">Contact</a></li>
       </ul>
@@ -1197,9 +1205,7 @@ footer {
   <div class="hero-mobile-nav">
       <a href="/" data-i18n="nav_home">Home</a>
     <a href="/system.html" data-i18n="nav_system">System</a>
-    <a href="/insights/" data-i18n="nav_insights">Insights</a>
     <a href="/community.html" data-i18n="nav_community">Community</a>
-    <a href="/tools.html" data-i18n="nav_tools">Tools</a>
     <a href="/#contact" data-i18n="nav_contact_link">Contact</a>
   </div>
 
@@ -1207,12 +1213,6 @@ footer {
     <span data-i18n="hero_scroll">Explore</span>
   </div>
 
-  <div class="ticker-wrap">
-    <div class="ticker-item"><span class="ticker-symbol">SPX</span><span class="ticker-price" id="t1">5,218.40</span><span class="up" id="t1c">▲ +0.84%</span></div>
-    <div class="ticker-item"><span class="ticker-symbol">VIX</span><span class="ticker-price" id="t2">14.32</span><span class="down" id="t2c">▼ −1.20%</span></div>
-    <div class="ticker-item"><span class="ticker-symbol">TLT</span><span class="ticker-price" id="t3">92.15</span><span class="up" id="t3c">▲ +0.31%</span></div>
-    <div class="ticker-item"><span class="ticker-symbol">GLD</span><span class="ticker-price" id="t4">219.74</span><span class="up" id="t4c">▲ +0.57%</span></div>
-  </div>
 </section>
 
 <div class="divider"></div>
@@ -1314,6 +1314,43 @@ footer {
           <h4 data-i18n="cp4_title">Full Visibility at All Times</h4>
           <p data-i18n="cp4_text">Monitor every position, every trade, every day - in real time.</p>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== NA APP ===== -->
+<section id="in-app">
+  <div class="inapp-inner">
+    <div class="eyebrow reveal" data-i18n="inapp_eyebrow">The EQC App</div>
+    <h2 class="sec-title reveal" data-i18n="inapp_title">In the App<br>Not on This Website</h2>
+    <p class="inapp-intro reveal d1" data-i18n="inapp_intro">This website introduces EQC. The day-to-day work is in the EQC app, for registered members.</p>
+    <div class="inapp-grid reveal d2">
+      <div class="inapp-item">
+        <h3 data-i18n="inapp1_t">Signals</h3>
+        <p data-i18n="inapp1_d">Every system event, in the order it happened, with prices and alerts.</p>
+      </div>
+      <div class="inapp-item">
+        <h3 data-i18n="inapp2_t">Analyses</h3>
+        <p data-i18n="inapp2_d">Every TradingView analysis from EQC, grouped by topic and with its updates.</p>
+      </div>
+      <div class="inapp-item">
+        <h3 data-i18n="inapp3_t">Ideas</h3>
+        <p data-i18n="inapp3_d">EQC's own posts, with comments and analysis requests.</p>
+      </div>
+      <div class="inapp-item">
+        <h3 data-i18n="inapp4_t">Insights</h3>
+        <p data-i18n="inapp4_d">The EQC Market Index for the US and Asia, with its history.</p>
+      </div>
+      <div class="inapp-item">
+        <h3 data-i18n="inapp5_t">Markets</h3>
+        <p data-i18n="inapp5_d">The day's biggest moves, the economic calendar and market news.</p>
+      </div>
+      <div class="inapp-item">
+        <h3 data-i18n="inapp6_t">Chat</h3>
+        <p data-i18n="inapp6_d">The EQC community, in real time.</p>
       </div>
     </div>
   </div>
@@ -1503,28 +1540,26 @@ const obs = new IntersectionObserver(entries=>{
 },{threshold:0.08});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-// ===== TICKER =====
-const tickers=[
-  {el:document.getElementById('t1'),ch:document.getElementById('t1c'),base:5218.40,spread:18},
-  {el:document.getElementById('t2'),ch:document.getElementById('t2c'),base:14.32, spread:0.8},
-  {el:document.getElementById('t3'),ch:document.getElementById('t3c'),base:92.15, spread:0.6},
-  {el:document.getElementById('t4'),ch:document.getElementById('t4c'),base:219.74,spread:1.8},
-];
-setInterval(()=>{
-  tickers.forEach(t=>{
-    const p=(t.base+(Math.random()-.5)*t.spread);
-    const ch=((p-t.base)/t.base*100);
-    t.el.textContent=p.toFixed(2);
-    const up=ch>=0;
-    t.ch.textContent=(up?'▲ +':'▼ ')+Math.abs(ch).toFixed(2)+'%';
-    t.ch.className=up?'up':'down';
-  });
-}, 3000);
 </script>
 <script>
 // ===== TRANSLATIONS =====
 const TRANSLATIONS = {
   pt: {
+    inapp_eyebrow: 'A App da EQC',
+    inapp_title: 'Na App<br>Não Neste Site',
+    inapp_intro: 'Este site apresenta a EQC. O trabalho do dia a dia está na app da EQC, para membros registados.',
+    inapp1_t: 'Sinais',
+    inapp1_d: 'Todos os eventos do sistema, pela ordem em que aconteceram, com preços e alertas.',
+    inapp2_t: 'Análises',
+    inapp2_d: 'Todas as análises da EQC no TradingView, agrupadas por tópico e com as atualizações.',
+    inapp3_t: 'Ideias',
+    inapp3_d: 'As publicações próprias da EQC, com comentários e pedidos de análise.',
+    inapp4_t: 'Insights',
+    inapp4_d: 'O EQC Market Index dos EUA e da Ásia, com o histórico.',
+    inapp5_t: 'Mercados',
+    inapp5_d: 'As maiores variações do dia, o calendário económico e as notícias.',
+    inapp6_t: 'Chat',
+    inapp6_d: 'A comunidade EQC, em tempo real.',
     partial_title: 'TOP 10 POSIÇÕES EM CURSO - TPs PARCIAIS',
     disc_partial: 'Posições com saídas parciais já executadas. PNL% calculado por TP atingido.',
     r_eyebrow: 'O Sistema R',
@@ -1638,6 +1673,21 @@ const TRANSLATIONS = {
     footer_disc: 'Este material destina-se apenas a investidores qualificados. Resultados passados não garantem resultados futuros. Não constitui oferta ou solicitação.',
   },
   en: {
+    inapp_eyebrow: 'The EQC App',
+    inapp_title: 'In the App<br>Not on This Website',
+    inapp_intro: 'This website introduces EQC. The day-to-day work is in the EQC app, for registered members.',
+    inapp1_t: 'Signals',
+    inapp1_d: 'Every system event, in the order it happened, with prices and alerts.',
+    inapp2_t: 'Analyses',
+    inapp2_d: 'Every TradingView analysis from EQC, grouped by topic and with its updates.',
+    inapp3_t: 'Ideas',
+    inapp3_d: "EQC's own posts, with comments and analysis requests.",
+    inapp4_t: 'Insights',
+    inapp4_d: 'The EQC Market Index for the US and Asia, with its history.',
+    inapp5_t: 'Markets',
+    inapp5_d: "The day's biggest moves, the economic calendar and market news.",
+    inapp6_t: 'Chat',
+    inapp6_d: 'The EQC community, in real time.',
     partial_title: 'TOP 10 POSITIONS IN PROGRESS - PARTIAL TPs',
     disc_partial: 'Positions with partial exits already executed. PNL% calculated per TP hit.',
     r_eyebrow: 'The R System',
@@ -1752,6 +1802,21 @@ const TRANSLATIONS = {
   },
 
   zh: {
+    inapp_eyebrow: 'EQC 应用',
+    inapp_title: '应用内提供<br>本网站不提供',
+    inapp_intro: '本网站用于介绍 EQC。日常内容都在 EQC 应用中，面向注册会员。',
+    inapp1_t: '信号',
+    inapp1_d: '按发生顺序呈现的所有系统事件，附价格和提醒。',
+    inapp2_t: '分析',
+    inapp2_d: 'EQC 在 TradingView 上的所有分析，按主题分组并附更新。',
+    inapp3_t: '观点',
+    inapp3_d: 'EQC 自己发布的内容，可评论和申请分析。',
+    inapp4_t: '洞察',
+    inapp4_d: '美国和亚洲的 EQC Market Index 及其历史数据。',
+    inapp5_t: '市场',
+    inapp5_d: '当日最大涨跌、经济日历和市场新闻。',
+    inapp6_t: '聊天',
+    inapp6_d: 'EQC 社区，实时交流。',
     fala_connosco: '联系我们',
     nav_home: '首页',
     nav_system: '系统',
@@ -1937,6 +2002,21 @@ const TRANSLATIONS = {
     showcase_disc: '<strong>重要：</strong>EQC分享的交易卡片仅供<strong>信息和透明度目的</strong>。不构成任何形式的投资建议。EQC不是信号提供商。请始终进行自己的尽职调查。',
   },
   ja: {
+    inapp_eyebrow: 'EQC アプリ',
+    inapp_title: 'アプリで利用可能<br>当サイトにはありません',
+    inapp_intro: '当サイトは EQC の紹介用です。日々の情報は、登録メンバー向けの EQC アプリにあります。',
+    inapp1_t: 'シグナル',
+    inapp1_d: 'システムの全イベントを発生順に、価格と通知付きで表示。',
+    inapp2_t: '分析',
+    inapp2_d: 'TradingView での EQC の全分析を、テーマ別に更新付きで掲載。',
+    inapp3_t: 'アイデア',
+    inapp3_d: 'EQC 独自の投稿。コメントや分析リクエストも可能。',
+    inapp4_t: 'インサイト',
+    inapp4_d: '米国とアジアの EQC Market Index とその履歴。',
+    inapp5_t: 'マーケット',
+    inapp5_d: '当日の大きな値動き、経済カレンダー、市場ニュース。',
+    inapp6_t: 'チャット',
+    inapp6_d: 'EQC コミュニティとリアルタイムで交流。',
     fala_connosco: 'お問い合わせ',
     nav_home: 'ホーム',
     nav_system: 'システム',
@@ -2122,6 +2202,21 @@ const TRANSLATIONS = {
     showcase_disc: '<strong>重要：</strong>EQCが共有する取引カードは<strong>情報提供と透明性の目的のみ</strong>です。いかなる形の投資アドバイスも構成しません。EQCはシグナルプロバイダーではありません。常に自分自身のデューデリジェンスを行ってください。',
   },
   es: {
+    inapp_eyebrow: 'La App de EQC',
+    inapp_title: 'En la App<br>No en Este Sitio',
+    inapp_intro: 'Este sitio presenta EQC. El trabajo del día a día está en la app de EQC, para miembros registrados.',
+    inapp1_t: 'Señales',
+    inapp1_d: 'Todos los eventos del sistema, en el orden en que ocurrieron, con precios y alertas.',
+    inapp2_t: 'Análisis',
+    inapp2_d: 'Todos los análisis de EQC en TradingView, agrupados por tema y con sus actualizaciones.',
+    inapp3_t: 'Ideas',
+    inapp3_d: 'Las publicaciones propias de EQC, con comentarios y solicitudes de análisis.',
+    inapp4_t: 'Insights',
+    inapp4_d: 'El EQC Market Index de EE. UU. y Asia, con su histórico.',
+    inapp5_t: 'Mercados',
+    inapp5_d: 'Los mayores movimientos del día, el calendario económico y las noticias.',
+    inapp6_t: 'Chat',
+    inapp6_d: 'La comunidad EQC, en tiempo real.',
     fala_connosco: 'Háblanos',
     nav_home: 'Inicio',
     nav_system: 'Sistema',
@@ -2307,6 +2402,21 @@ const TRANSLATIONS = {
     showcase_disc: '<strong>Importante:</strong> Las tarjetas de operaciones compartidas por EQC son <strong>solo para fines informativos y de transparencia</strong>. No constituyen asesoramiento de inversión. EQC no es un proveedor de señales.',
   },
   fr: {
+    inapp_eyebrow: "L'App EQC",
+    inapp_title: "Dans l'App<br>Pas sur Ce Site",
+    inapp_intro: "Ce site présente EQC. Le travail quotidien se trouve dans l'app EQC, réservée aux membres inscrits.",
+    inapp1_t: 'Signaux',
+    inapp1_d: "Tous les événements du système, dans l'ordre où ils se sont produits, avec prix et alertes.",
+    inapp2_t: 'Analyses',
+    inapp2_d: "Toutes les analyses d'EQC sur TradingView, regroupées par thème et avec leurs mises à jour.",
+    inapp3_t: 'Idées',
+    inapp3_d: "Les publications propres à EQC, avec commentaires et demandes d'analyse.",
+    inapp4_t: 'Insights',
+    inapp4_d: "L'EQC Market Index des États-Unis et de l'Asie, avec son historique.",
+    inapp5_t: 'Marchés',
+    inapp5_d: "Les plus fortes variations du jour, le calendrier économique et l'actualité.",
+    inapp6_t: 'Chat',
+    inapp6_d: 'La communauté EQC, en temps réel.',
     fala_connosco: 'Nous Contacter',
     nav_home: 'Accueil',
     nav_system: 'Système',
@@ -2492,6 +2602,21 @@ const TRANSLATIONS = {
     showcase_disc: '<strong>Important :</strong> Les cartes de trades partagées par EQC sont <strong>uniquement à des fins d\'information et de transparence</strong>. Elles ne constituent pas un conseil en investissement. EQC n\'est pas un fournisseur de signaux.',
   },
   ar: {
+    inapp_eyebrow: 'تطبيق EQC',
+    inapp_title: 'في التطبيق<br>وليس في هذا الموقع',
+    inapp_intro: 'يقدّم هذا الموقع EQC. أما العمل اليومي فتجده في تطبيق EQC، للأعضاء المسجلين.',
+    inapp1_t: 'الإشارات',
+    inapp1_d: 'جميع أحداث النظام بترتيب حدوثها، مع الأسعار والتنبيهات.',
+    inapp2_t: 'التحليلات',
+    inapp2_d: 'جميع تحليلات EQC على TradingView، مجمّعة حسب الموضوع مع تحديثاتها.',
+    inapp3_t: 'أفكار',
+    inapp3_d: 'منشورات EQC الخاصة، مع التعليقات وطلبات التحليل.',
+    inapp4_t: 'رؤى',
+    inapp4_d: 'مؤشر EQC Market Index للولايات المتحدة وآسيا مع سجله التاريخي.',
+    inapp5_t: 'الأسواق',
+    inapp5_d: 'أكبر تحركات اليوم والتقويم الاقتصادي وأخبار السوق.',
+    inapp6_t: 'الدردشة',
+    inapp6_d: 'مجتمع EQC في الوقت الفعلي.',
     fala_connosco: 'تواصل معنا',
     nav_home: 'الرئيسية',
     nav_system: 'النظام',

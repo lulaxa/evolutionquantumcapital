@@ -481,6 +481,11 @@ def save_registry(reg):
 
 
 def rebuild_index_and_sitemap():
+    # DESATIVADO (27 Dez 2026): o site é só cartão de apresentação e a página
+    # /insights/ foi retirada. Para reativar, remove estas linhas.
+    print("insights: pagina retirada do site, nada a reconstruir.")
+    return
+
     reg = load_registry()
     reg.sort(key=lambda a: a["date"], reverse=True)
     (INSIGHTS / "index.html").write_text(render_index(reg), encoding="utf-8")
