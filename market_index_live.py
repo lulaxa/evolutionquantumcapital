@@ -189,16 +189,19 @@ def build_series(cfg, hist, r_mania, r_extreme):
     return out
 
 
+_NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)   # sem janelas de consola ao correr via pythonw
+
+
 def git_push():
     try:
         rel = os.path.relpath(OUTPUT_FILE, FOLDER)
-        subprocess.run(["git", "add", rel], cwd=FOLDER, check=True)
+        subprocess.run(["git", "add", rel], cwd=FOLDER, check=True, creationflags=_NOWIN)
         r = subprocess.run(["git", "commit", "-m", "chore: update market index data"],
-                           cwd=FOLDER, capture_output=True, text=True)
+                           cwd=FOLDER, capture_output=True, text=True, creationflags=_NOWIN)
         if r.returncode != 0:
             print("  [git] nada para commitar" if "nothing to commit" in r.stdout + r.stderr else f"  [git] commit falhou: {r.stderr}")
             return
-        subprocess.run(["git", "push"], cwd=FOLDER, check=True)
+        subprocess.run(["git", "push"], cwd=FOLDER, check=True, creationflags=_NOWIN)
         print("  [git] push OK — site actualiza em ~1 min")
     except Exception as e:
         print(f"  [git] ERRO: {e}")
@@ -226,6 +229,19 @@ def main():
         "series": build_series(cfg, hist, r_mania, r_extreme),
     }
 
+    # Só grava/publica se os valores mudaram (ignora generated_at) -> corre a cada 5 min sem spam no git
+    changed = True
+    try:
+        with open(OUTPUT_FILE, encoding="utf-8") as f:
+            old = json.load(f)
+        old.pop("generated_at", None)
+        cmp = {k: v for k, v in result.items() if k != "generated_at"}
+        changed = json.dumps(old, sort_keys=True) != json.dumps(cmp, sort_keys=True)
+    except Exception:
+        pass
+    if not changed:
+        print("Sem alterações nos valores — nada a gravar/publicar.")
+        return
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, separators=(",", ":"))
     print(f"Gravado: {OUTPUT_FILE} ({os.path.getsize(OUTPUT_FILE)//1024} KB)")
